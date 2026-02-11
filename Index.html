@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地震情報モニター - Panorama Style</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+
+        <!-- 時計パネル -->
+        <div class="clock-panel">
+            <div id="date" class="date-display"></div>
+            <div class="clock-display">
+                <div id="clock-h" class="flip-unit">00</div>
+                <span class="clock-sep">:</span>
+                <div id="clock-m" class="flip-unit">00</div>
+                <span class="clock-sep">:</span>
+                <div id="clock-s" class="flip-unit seconds-unit">00</div>
+            </div>
+        </div>
+
+        <!-- 情報パネル -->
+        <div class="info-panel">
+
+            <!-- 緊急地震速報（発表時のみ表示） -->
+            <div id="eew-card" class="card alert" hidden>
+                <div class="card-header">
+                    <div class="card-icon"></div>
+                    <h2>緊急地震速報</h2>
+                </div>
+                <div id="eew" class="eew-content"></div>
+            </div>
+
+            <!-- 天気 -->
+            <div class="card" id="weather-card">
+                <div class="card-header">
+                    <div class="card-icon"></div>
+                    <h2>現在の天気</h2>
+                </div>
+                <div id="weather" class="weather-content">
+                    <div class="weather-main">
+                        <span id="weather-icon" class="weather-icon"></span>
+                        <span id="weather-temp" class="weather-temp">--°C</span>
+                        <span id="weather-desc" class="weather-desc">取得中...</span>
+                    </div>
+                    <div class="weather-sub">
+                        <span id="weather-location" class="weather-location"></span>
+                        <div class="weather-details">
+                            <span id="weather-feels">体感 --°C</span>
+                            <span id="weather-humidity">湿度 --%</span>
+                            <span id="weather-wind">風速 -- m/s</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最近の地震 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon"></div>
+                    <h2>最近の地震</h2>
+                </div>
+                <ul id="earthquake-list" class="earthquake-list">
+                    <li class="loading">取得中...</li>
+                </ul>
+                <div class="footer-note" id="last-updated"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
